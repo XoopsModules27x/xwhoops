@@ -22,7 +22,7 @@ require __DIR__ . '/admin_header.php';
 
 $moduleAdmin = Admin::getInstance();
 
-$autoloader = dirname(__DIR__) . '/vendor/autoload.php';
+$autoloader = __DIR__ . '/../vendor/autoload.php';
 if (! file_exists($autoloader)) {
     $moduleAdmin->addConfigWarning(_MI_XWHOOPS_NEEDS_COMPOSER);
 }
