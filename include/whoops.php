@@ -1,5 +1,6 @@
 <?php declare(strict_types=1);
 
+use Whoops\Handler\PrettyPageHandler;
 use Whoops\Run;
 use Xmf\Module\Helper\Permission;
 
@@ -11,7 +12,7 @@ function xwhoops_user_can_use(): bool
 
 function xwhoops_load_library(): bool
 {
-    if (class_exists(Run::class)) {
+    if (class_exists(PrettyPageHandler::class) && class_exists(Run::class)) {
         return true;
     }
 
@@ -22,5 +23,5 @@ function xwhoops_load_library(): bool
 
     require_once $autoloader;
 
-    return class_exists(Run::class);
+    return class_exists(PrettyPageHandler::class) && class_exists(Run::class);
 }

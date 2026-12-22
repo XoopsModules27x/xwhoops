@@ -93,7 +93,7 @@ One-time site setup (the module-installer-plugin, `extra.xoops_modules`, and `al
 
 ### Release ZIP or git checkout
 
-Unpack the xWhoops release ZIP into `htdocs/modules/xwhoops` and install it from Administration → Modules. The ZIP includes Whoops and its runtime dependencies.
+Unpack the xWhoops release ZIP into `htdocs/modules` and install it from Administration → Modules. The ZIP contains the `xwhoops` directory with Whoops and its runtime dependencies.
 
 For a git checkout, run `composer install --no-dev` in `modules/xwhoops` or `composer require filp/whoops` in `xoops_lib`, then install and configure the module. Site installations require only runtime dependencies.
 

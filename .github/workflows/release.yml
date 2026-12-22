@@ -39,6 +39,8 @@ jobs:
           STAGE="$(mktemp -d)"
           git archive --format=tar --prefix="${NAME}/" HEAD | tar -xf - -C "$STAGE"
           composer install --working-dir="$STAGE/$NAME" --no-dev --optimize-autoloader --no-interaction --no-progress
+          composer show --working-dir="$STAGE/$NAME" --no-dev --format=json
+          composer audit --working-dir="$STAGE/$NAME" --no-dev --no-interaction
           rm "$STAGE/$NAME/composer.lock"
           (cd "$STAGE" && zip -qr "$GITHUB_WORKSPACE/$ZIP" "$NAME")
           echo "zip=$ZIP" >> "$GITHUB_OUTPUT"

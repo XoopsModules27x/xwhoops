@@ -40,7 +40,7 @@ error-screen ownership rule that changes how this module is switched on.
 
 ## 1. Install the module
 
-Extract the release ZIP into `modules/xwhoops`. It already includes the Whoops library.
+Extract the release ZIP into `htdocs/modules`. It contains the `xwhoops` directory with the Whoops library.
 For a git checkout, fetch the runtime dependencies before installing:
 
 ```

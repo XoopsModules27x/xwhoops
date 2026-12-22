@@ -58,7 +58,7 @@ REQUIREMENTS
   That stages the module and its filp/whoops dependency into
   htdocs/modules/xwhoops.
 
-  Release ZIP. Unpack the module into htdocs/modules/xwhoops. The package
+  Release ZIP. Unpack the ZIP into htdocs/modules to create the xwhoops directory. The package
   already includes the runtime dependencies.
 
   Git checkout. Clone into htdocs/modules/xwhoops and run:
