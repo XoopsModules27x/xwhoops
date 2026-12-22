@@ -19,11 +19,11 @@ use Xmf\Request;
  * @author    Richard Griffith <richard@geekwright.com>
  */
 require __DIR__ . '/admin_header.php';
+require_once __DIR__ . '/../include/whoops.php';
 
 $moduleAdmin = Admin::getInstance();
 
-$autoloader = __DIR__ . '/../vendor/autoload.php';
-if (! file_exists($autoloader)) {
+if (xwhoops_user_can_use() && ! xwhoops_load_library()) {
     $moduleAdmin->addConfigWarning(_MI_XWHOOPS_NEEDS_COMPOSER);
 }
 

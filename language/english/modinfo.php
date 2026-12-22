@@ -14,7 +14,7 @@ define('_MI_XWHOOPS_PERMISSIONS', 'Permissions');
 define('_MI_XWHOOPS_EXAMPLE', 'Example');
 
 
-define('_MI_XWHOOPS_NEEDS_COMPOSER', 'xWhoops needs to have "composer install" run to work. See the help page.');
+define('_MI_XWHOOPS_NEEDS_COMPOSER', 'Whoops could not be loaded. Reinstall the xWhoops release package. For a git checkout, run "composer install --no-dev" in modules/xwhoops or "composer require filp/whoops" in xoops_lib.');
 
 //Help
 \define('_MI_XWHOOPS_DIRNAME', basename(dirname(__DIR__, 2)));

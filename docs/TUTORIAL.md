@@ -40,17 +40,15 @@ error-screen ownership rule that changes how this module is switched on.
 
 ## 1. Install the module
 
-Extract the archive into `modules/`, rename the directory to `xwhoops`, then — before
-installing it in XOOPS — fetch its library:
+Extract the release ZIP into `htdocs/modules`. It contains the `xwhoops` directory with the Whoops library.
+For a git checkout, fetch the runtime dependencies before installing:
 
 ```
 cd modules/xwhoops
-composer install
+composer install --no-dev
 ```
 
-xWhoops vendors Whoops inside itself, unlike xTracy which expects Tracy in `xoops_lib`.
-If you skip this step the module still installs and runs; it simply reports that its
-autoloader is missing instead of failing in some obscure way later.
+Alternatively, run `composer require filp/whoops` in `xoops_lib`. A loadable copy there takes precedence over the module's vendor directory.
 
 Now install it from Administration → Modules.
 
@@ -154,7 +152,7 @@ What the statuses mean:
 - **`disabled`** — the module ran and chose not to register. The message says which reason:
   the request is not from an authenticated webmaster, or the `use_xwhoops` permission is
   not granted to this user.
-- **`missing`** — `composer install` has not been run inside the module. Step 1.
+- **`missing`** — the Whoops library could not be loaded. See Step 1.
 - **`unclaimed`** — the configured owner is not an active module; usually it was
   deactivated. XOOPS does **not** promote another installed provider into a free seat.
 - **`core`** — nothing owns the screen; XoopsLogger has the handlers.

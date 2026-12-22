@@ -11,10 +11,10 @@
 
 $modversion = [];
 
-$modversion['version']       = '2.0.0-Beta2';
-$modversion['module_status'] = 'Beta2';
-$modversion['status']        = 'Beta2';
-$modversion['release_date']  = '2026/08/08';
+$modversion['version']       = '2.0.0-Beta3';
+$modversion['module_status'] = 'Beta3';
+$modversion['status']        = 'Beta3';
+$modversion['release_date']  = '2026/12/22';
 $modversion['name']          = _MI_XWHOOPS_NAME;
 $modversion['description']   = _MI_XWHOOPS_DESCRIPTION;
 $modversion['author']        = 'Richard Griffith';

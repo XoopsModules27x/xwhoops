@@ -69,7 +69,7 @@ down so the module cannot register twice.
 
 - XOOPS 2.7.0 or later. Ownership behaviour described below applies from 2.7.3.
 - PHP 8.2 or later.
-- `filp/whoops`, which is **not** bundled in the repository.
+- `filp/whoops`, included in the xWhoops release package. A loadable copy in `xoops_lib` takes precedence.
 
 ## Installation
 
@@ -91,13 +91,11 @@ This stages the module, together with its `filp/whoops` dependency, into `htdocs
 
 One-time site setup (the module-installer-plugin, `extra.xoops_modules`, and `allow-plugins`) is described in the [module-installer-plugin guide](https://github.com/XOOPS/module-installer-plugin/blob/master/docs/composer-module-distribution.md).
 
-### Manual / developer
+### Release ZIP or git checkout
 
-The module depends on `filp/whoops`, which is **not** bundled in the repository, so a plain file drop-in requires one Composer step to fetch it:
+Unpack the xWhoops release ZIP into `htdocs/modules` and install it from Administration → Modules. The ZIP contains the `xwhoops` directory with Whoops and its runtime dependencies.
 
-- download or clone this repository into your `htdocs/modules/` directory as `xwhoops`
-- open a terminal in that directory and run `composer install`
-- install and configure the module as above
+For a git checkout, run `composer install --no-dev` in `modules/xwhoops` or `composer require filp/whoops` in `xoops_lib`, then install and configure the module. Site installations require only runtime dependencies.
 
 ## Switching it on
 
@@ -129,7 +127,7 @@ Note: if the XoopsLogger is enabled, MySQL queries will be shown in the Environm
 
 The site tells you why. `XOOPS_ERROR_SCREEN_STATUS` and `_MESSAGE` are published on every
 request: `active`, `dormant` (no enabled `debug.php`), `disabled` (the module ran and chose
-not to register — the message says why), `missing` (`composer install` has not been run),
+not to register — the message says why), `missing` (neither Whoops copy can be loaded),
 `error` (the provider failed to start, and core handed the handlers back to XoopsLogger),
 `unclaimed` (the configured owner is not an active module), `contested` (more than one module
 answered one token, so the handlers went back to XoopsLogger), or `core`.
