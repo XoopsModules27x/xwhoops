@@ -43,9 +43,8 @@ REQUIREMENTS
 
   PHP 8.2 or later.
 
-  filp/whoops, which is NOT bundled in this repository.  Unlike xTracy, which
-  expects its library in xoops_lib, xWhoops vendors Whoops inside its own module
-  directory.  Whichever route you take below fetches it.
+  filp/whoops is included in the xWhoops release ZIP. A loadable copy in
+  xoops_lib takes precedence over the bundled library.
 
 
 1. INSTALL THE MODULE
@@ -59,14 +58,15 @@ REQUIREMENTS
   That stages the module and its filp/whoops dependency into
   htdocs/modules/xwhoops.
 
-  Manual.  Download or clone this repository into htdocs/modules/ as xwhoops,
-  then fetch the library before installing it in XOOPS:
+  Release ZIP. Unpack the module into htdocs/modules/xwhoops. The package
+  already includes the runtime dependencies.
+
+  Git checkout. Clone into htdocs/modules/xwhoops and run:
 
       cd htdocs/modules/xwhoops
-      composer install
+      composer install --no-dev
 
-  If you skip that step the module still installs and runs; it simply reports
-  that its autoloader is missing rather than failing obscurely later.
+  Alternatively, run "composer require filp/whoops" in xoops_lib.
 
   Then install the xWhoops module from Administration -> Modules.
 

@@ -1,5 +1,10 @@
 <p><strong>xWhoops</strong> brings Whoops error display to XOOPS. An unhandled error becomes a screen naming the exception, with the stack frames that led there, the source for whichever frame you click, and the state of the request that triggered it. It takes the exception and shutdown handlers only -- notices and warnings still reach XoopsLogger and DebugBar -- and shows only to an authenticated administrator whose group holds the use_xwhoops permission. For developers and troubleshooting; not for a live site.</p>
 
+<h5>2.0.0-Beta3 [2026-12-22]</h5>
+<hr>
+- Bundle Whoops and its runtime dependencies in the release ZIP.
+- Prefer Whoops from the site autoloader when it is available.
+
 <h5>2.0.0-Beta2 [2026-08-08]</h5>  Dev: XOOPS 2.7.3, PHP 8.5
 <hr>
 Adopts the error-screen provider seam introduced in XOOPS 2.7.3.
@@ -39,7 +44,7 @@ Adopts the error-screen provider seam introduced in XOOPS 2.7.3.
 
 <h5>0.3</h5>
 <hr> 
-- Fail gracefully if "composer install" has not been run
+- Fail gracefully if the Whoops dependency is unavailable.
 - Add MySQL queries to the environment section
 
 <h5>0.2</h5>

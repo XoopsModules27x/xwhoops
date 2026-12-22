@@ -2,10 +2,8 @@
 # Profile: XoopsCore27 / PHP 8.2+
 # xoops-overlay:profile=core27
 #
-# On a version tag, build a CLEAN distribution ZIP with `git archive`, which honors
-# the `export-ignore` rules in .gitattributes — so the release contains only what a
-# site administrator should install (no .github/, tests/, phpstan*, rector.php, …) —
-# then attach it to the GitHub Release. This is what makes the export-ignore set pay off.
+# Archive tracked release files, install runtime dependencies into the staging
+# directory, then attach the ZIP to the GitHub release.
 name: Release
 
 on:
@@ -28,8 +26,9 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          php-version: '8.3'
+          php-version: '8.2'
           coverage: none
+          tools: composer:v2
 
       - name: Build clean release archive
         id: archive
@@ -37,7 +36,11 @@ jobs:
           # Module dirname drives the ZIP name and the in-archive top folder.
           NAME="$(php tests/helpers/detect-dirname.php 2>/dev/null || basename "$GITHUB_REPOSITORY")"
           ZIP="${NAME}-${GITHUB_REF_NAME}.zip"
-          git archive --format=zip --prefix="${NAME}/" -o "$ZIP" HEAD
+          STAGE="$(mktemp -d)"
+          git archive --format=tar --prefix="${NAME}/" HEAD | tar -xf - -C "$STAGE"
+          composer install --working-dir="$STAGE/$NAME" --no-dev --optimize-autoloader --no-interaction --no-progress
+          rm "$STAGE/$NAME/composer.lock"
+          (cd "$STAGE" && zip -qr "$GITHUB_WORKSPACE/$ZIP" "$NAME")
           echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
 
       - name: Create / update GitHub Release
